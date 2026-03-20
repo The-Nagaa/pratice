@@ -1,0 +1,59 @@
+# Expected Schema for Customer Care Emails Data
+
+tables:
+  customer_care_emails:
+    description: "Incoming customer care email records"
+    columns:
+      - name: email_id
+        data_type: STRING
+        nullable: false
+        description: "Unique email identifier"
+        
+      - name: customer_id
+        data_type: STRING
+        nullable: false
+        description: "Customer unique identifier"
+        
+      - name: email_subject
+        data_type: STRING
+        nullable: true
+        description: "Email subject line"
+        
+      - name: email_body
+        data_type: STRING
+        nullable: true
+        description: "Email message content"
+        
+      - name: sender_email
+        data_type: STRING
+        nullable: false
+        description: "Sender email address"
+        
+      - name: received_date
+        data_type: TIMESTAMP
+        nullable: false
+        description: "Timestamp when email was received"
+        
+      - name: processed_date
+        data_type: TIMESTAMP
+        nullable: true
+        description: "Processing completion timestamp"
+        
+      - name: status
+        data_type: STRING
+        nullable: true
+        description: "Processing status (received, processed, archived)"
+        default: "received"
+
+validation_rules:
+  - column: email_id
+    rule: "NOT NULL and UNIQUE"
+    
+  - column: customer_id
+    rule: "NOT NULL"
+    
+  - column: sender_email
+    rule: "VALID EMAIL FORMAT"
+    
+  - column: received_date
+    rule: "NOT NULL and VALID TIMESTAMP"
